@@ -41,6 +41,9 @@ class EscPosDriver(
 ) : PrinterDriver(context, settings) {
     override fun reset() {
         socket.write(byteArrayOf(0x1b, 0x40))
+        if (settings.escposDensity in 1..15) {
+            socket.write(byteArrayOf(0x1d, 0x45, settings.escposDensity.toByte()))
+        }
     }
 
     override fun cutPaper() {

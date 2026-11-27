@@ -401,6 +401,25 @@ fun PrinterCard(
                             }
                         },
                     )
+                    if (settings.driver == Driver.ESC_POS) {
+                        MenuSelect(
+                            label = "Print density (GS E)",
+                            options =
+                                (0..15)
+                                    .map { value ->
+                                        Option(
+                                            value = value,
+                                            label = if (value == 0) "Default" else value.toString(),
+                                        )
+                                    }.toTypedArray(),
+                            selectedValue = settings.escposDensity,
+                            onSelect = { value ->
+                                context.updatePrinterSetting(uuid = uuid) {
+                                    it.setEscposDensity(value)
+                                }
+                            },
+                        )
+                    }
                 }
                 MenuSelect(
                     label = "Dithering",
@@ -692,6 +711,7 @@ val DEFAULT_PRINTER_SETTINGS: PrinterSettings =
         .setTsplMediaType(TsplMediaType.GAP)
         .setTsplGap(0.3F)
         .setTsplDensity(7)
+        .setEscposDensity(0)
         .setDithering(Dithering.GRADIENT)
         .setDpi(203)
         .setWidth(5.0F)

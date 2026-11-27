@@ -51,6 +51,8 @@ message PrinterSettings {
   TsplMediaType tspl_media_type = 19;
   float tspl_gap = 20; // cm between labels or black mark height
   int32 tspl_density = 21; // 1-15; 0 leaves the printer default
+  // ESC/POS only: GS E n head control (0 leaves the printer default, 1-15)
+  int32 escpos_density = 22;
 }
 
 message Settings {
